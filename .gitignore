@@ -1,0 +1,10 @@
+build*/
+*.csv
+imgui.ini
+.vs/
+
+.idea/
+cmake-build*/
+
+!deneyler/*.csv
+deneyler/*.log
