@@ -28,7 +28,8 @@ inline std::string error;
 
 inline int activeProfile = 0;
 inline const char *profiles =
-    "Standart TL\0Yalnızca 50 ve 20 TL\0Sınırlı stok\0Son banknotlar\0Yalnızca 5, 10 ve 20 TL\0";
+    "Standart TL\0Yalnızca 50 ve 20 TL\0Sınırlı stok\0Son banknotlar\0Yalnızca 5, 10 ve 20 TL\0"
+    "Deneme: 1, 4, 6 ve 9\0Deneme: 4, 6 ve 9\0Azalan kasa\0";
 inline bool customized = false;
 inline void inventory(float w, bool dark) {
     constexpr float gap = 6;
@@ -361,7 +362,10 @@ inline void entry() {
                                          {60, 80, 110, 130, 150, 160, 180, 210},
                                          {30, 60, 65, 85, 160, 260, 560, 885},
                                          {20, 40, 50, 60, 70, 80, 90, 100},
-                                         {15, 35, 60, 85, 100, 200, 385, 705}};
+                                         {15, 35, 60, 85, 100, 200, 385, 705},
+                                         {8, 12, 17, 21, 26, 30, 50, 100},
+                                         {8, 10, 12, 14, 16, 22, 50, 100},
+                                         {1000, 1010, 800, 500, 300, 60, 40, 30}};
     const auto &choices = presets[activeProfile];
     for (int v : choices) {
         if (i++ % 2)

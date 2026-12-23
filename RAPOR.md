@@ -10,7 +10,7 @@ Bir ATM'de 50 ve 20 TL kaldığında 60 TL çekmek isteyen bir müşteri üç ad
 
 ## 2. Model ve yöntem
 
-Pozitif tamsayı kupür değeri vᵢ, eldeki adet sᵢ, verilecek adet xᵢ ve istenen tutar T olsun. Amaç Σxᵢ değerini en aza indirirken Σvᵢxᵢ = T ve 0 ≤ xᵢ ≤ sᵢ koşullarını sağlamaktır. Sınırsız modelde stok üst sınırı kaldırılır. Tutar 1–100.000 tam TL, kupürler 5, 10, 20, 50, 100 ve 200 TL ile sabittir. Her kupürün stoğu 0 ile 100 arasında ayarlanır. Kuruş ve fiziksel cihaz iletişimi kapsam dışındadır.
+Pozitif tamsayı kupür değeri vᵢ, eldeki adet sᵢ, verilecek adet xᵢ ve istenen tutar T olsun. Amaç Σxᵢ değerini en aza indirirken Σvᵢxᵢ = T ve 0 ≤ xᵢ ≤ sᵢ koşullarını sağlamaktır. Sınırsız modelde stok üst sınırı kaldırılır. Tutar 1–100.000 tam TL, kupürler 5, 10, 20, 50, 100 ve 200 TL’dir. Yalnızca farklı para türleri deneyinde 1, 4, 6 ve 9 değerleri kullanılır. Her kupürün stoğu 0 ile 100 arasında ayarlanır. Kuruş ve fiziksel cihaz iletişimi kapsam dışındadır.
 
 ### Böl ve yönet
 
@@ -113,6 +113,21 @@ deneyler/dort_yontem.csv dosyası sınırlı profilde seed 42 ile yapılan tek R
 | Geri İzleme | 42219 | 42219 | 20,86 | 172 |
 | Dal ve Sınır | 42219 | 42219 | 21,06 | 172 |
 | DP | 42219 | 42219 | 72,27 | 4251 |
+
+### Farklı para türleri
+
+TL kupürlerinde Greedy bir tutarı ödeyebildiğinde bütün deneylerde minimum adedi buldu. Bu sonucun para türüne bağlı olup olmadığını görmek için iki deneme profili eklendi. Her değerden 100 adet vardır. Tutarlar aynı 50.000 satırlık dizidendir (seed 42).
+
+| Para türleri | Yöntem | Tam ödeme | Minimum adetle ödeme | Ortalama adet |
+|---|---|---:|---:|---:|
+| 1, 4, 6, 9 | Greedy | 50000 | 38484 | 57,48 |
+| 1, 4, 6, 9 | Geri İzleme | 50000 | 38484 | 57,48 |
+| 1, 4, 6, 9 | Dal ve Sınır | 50000 | 50000 | 57,14 |
+| 1, 4, 6, 9 | DP | 50000 | 50000 | 57,14 |
+| 4, 6, 9 | Greedy | 16638 | 16638 | 57,54 |
+| 4, 6, 9 | Geri İzleme, Dal ve Sınır, DP | 49756 | 49756 | 57,41 |
+
+1, 4, 6 ve 9 ile 8 ödenirken Greedy ve Geri İzleme 6+1+1 (3 adet), Dal ve Sınır ile DP 4+4 (2 adet) verir. Geri İzleme ilk çözümde durduğu için isteklerin %23,03’ünde minimumu kaçırmıştır. Demek ki TL profillerinde yöntemlerin aynı adedi vermesi algoritmaların değil, para türlerinin özelliğidir.
 
 ### İşlem sayaçları
 
