@@ -130,6 +130,25 @@ int main(int argc, char **argv) {
         !example.actual().work.updates || example.results[Withdrawal::Greedy].work.operations != 3 ||
         !report.results[Withdrawal::Back].work.returns)
         return 22;
+    // Deneme para türlerinde ilk çözüm ile en az adetli çözüm farklıdır.
+    compare.box = profile(5);
+    auto coins = compare.withdraw(8);
+    if (coins.results[Withdrawal::Greedy].count != 3 || coins.results[Withdrawal::Back].count != 3 ||
+        coins.results[Withdrawal::Branch].count != 2 || coins.actual().count != 2)
+        return 31;
+    compare.box = profile(6);
+    auto noOnes = compare.withdraw(8);
+    if (noOnes.results[Withdrawal::Greedy].ok || noOnes.results[Withdrawal::Back].count != 2 ||
+        noOnes.actual().count != 2)
+        return 32;
+    compare.box = profile(7);
+    auto low = compare.withdraw(1000);
+    if (low.results[Withdrawal::Greedy].ok || low.remainder != 10 || low.actual().count != 11 ||
+        low.results[Withdrawal::Back].count != 11 || low.results[Withdrawal::Branch].count != 11)
+        return 33;
+    compare.box = profile(7);
+    if (compare.withdraw(30).actual().ok)
+        return 34;
     compare.box = profile(1);
     auto impossible = compare.withdraw(35);
     if (impossible.actual().ok || !compare.withdraw(35, false).actual().ok || compare.box != profile(1))

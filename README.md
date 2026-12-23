@@ -33,6 +33,8 @@ Backtracking başarısız seçimden geri döner ve ilk tam ödemede durur. Branc
 
 **Sınırlı ve sınırsız stok.** İki tane 20 ve bir tane 50 varsa 60 TL ödenemez. Sınırsız model aynı kupür değerleriyle 20 TL'yi üç kez kullanabilir. Sınırlı DP stokları paketleyip her paketi en fazla bir kez kullanır. Geri izleme hangi paketlerin seçildiğini gösterir.
 
+**Farklı para türleri.** Stok ayarlarındaki “Deneme: 1, 4, 6 ve 9” profilinde 8 çekildiğinde Greedy ve Backtracking 3 adet, Branch and Bound ve Dynamic Programming 2 adet verir. “Deneme: 4, 6 ve 9” profilinde Greedy 8’i ödeyemez, diğerleri 4+4 bulur.
+
 **Seçim.** Minimum adet veya ödenebilirliğin kesin belirlenmesi gerektiğinde minimum DP uygundur. Yalnızca hız öncelikliyse ve kupür yapısında kalite kaybı kabul edilebiliyorsa Greedy düşünülebilir. Greedy reddinde DP denemek haksız retleri önler, fakat Greedy'nin fazla banknot verdiği başarılı işlemleri düzeltmez.
 
 ## Deneyleri yeniden üretme

@@ -10,16 +10,20 @@ struct NoteColors {
 inline NoteColors palette(int value) {
     switch (value) {
     case 200:
+    case 9:
         return {IM_COL32(223, 203, 255, 255), IM_COL32(81, 41, 137, 255)};
     case 100:
+    case 6:
         return {IM_COL32(176, 222, 255, 255), IM_COL32(12, 66, 127, 255)};
     case 50:
+    case 4:
         return {IM_COL32(255, 215, 157, 255), IM_COL32(133, 61, 9, 255)};
     case 20:
         return {IM_COL32(164, 237, 202, 255), IM_COL32(9, 88, 66, 255)};
     case 10:
         return {IM_COL32(255, 187, 192, 255), IM_COL32(136, 32, 54, 255)};
     case 5:
+    case 1:
         return {IM_COL32(232, 207, 186, 255), IM_COL32(107, 62, 35, 255)};
     default:
         return {IM_COL32(208, 222, 236, 255), IM_COL32(36, 64, 97, 255)};

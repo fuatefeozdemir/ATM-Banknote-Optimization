@@ -12,6 +12,14 @@ CashBox profile(int id) {
         return {{5, 0}, {10, 0}, {20, 2}, {50, 1}, {100, 0}, {200, 0}};
     case 4:
         return {{5, 20}, {10, 20}, {20, 20}, {50, 0}, {100, 0}, {200, 0}};
+    // Deneme para türleri. Greedy ve Backtracking burada en az adedi kaçırabilir.
+    case 5:
+        return {{1, 100}, {4, 100}, {6, 100}, {9, 100}};
+    case 6:
+        return {{4, 100}, {6, 100}, {9, 100}};
+    // 1.000 TL burada ödenebilir, fakat Greedy 990 TL'de kalır.
+    case 7:
+        return {{5, 0}, {10, 0}, {20, 10}, {50, 3}, {100, 0}, {200, 4}};
     default:
         return {{5, 100}, {10, 90}, {20, 80}, {50, 70}, {100, 60}, {200, 50}};
     }
